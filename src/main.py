@@ -1,0 +1,49 @@
+import argparse
+import sys
+from pathlib import Path
+
+
+ESTAGIOS = [
+    "wordcount",
+    "stream",
+    "nosql",
+    "rdd",
+    "sql",
+    "ml",
+    "nlp",
+    "dw",
+    "viz",
+    "pipeline",
+    "api",
+]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Pipeline Big Data - MercadoFacil"
+    )
+
+    parser.add_argument("estagio", choices=ESTAGIOS)
+    parser.add_argument("--input", required=True, type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--port", type=int, default=8000)
+
+    args = parser.parse_args()
+
+    if not args.input.exists():
+        parser.error("O caminho de entrada nao existe.")
+
+    if args.estagio != "api" and args.output is None:
+        parser.error("O argumento --output e obrigatorio.")
+
+    if args.estagio == "api" and args.output is not None:
+        parser.error("O estagio api nao aceita --output.")
+
+    print(f"Estagio ainda nao implementado: {args.estagio}",
+          file=sys.stderr)
+
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
