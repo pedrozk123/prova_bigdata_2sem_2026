@@ -1,0 +1,55 @@
+flowchart TD
+    A["Fontes de dados: JSON, JSONL, Parquet e TXT"]
+
+    subgraph LOCAL["Ambiente local - Docker"]
+        B["Python 3.10 + Java 17"]
+        C["Wordcount, Stream e NoSQL"]
+        D["PySpark - RDD e Spark SQL"]
+        E["Machine Learning e NLP"]
+        F["Data Warehouse e Visualizacao"]
+        G["Pipeline integrado"]
+        H["API REST"]
+        I["Graficos e relatorios"]
+
+        B --> C
+        B --> D
+        B --> E
+        D --> F
+        C --> G
+        D --> G
+        E --> G
+        F --> G
+        G --> H
+        F --> I
+    end
+
+    subgraph AWS["AWS - us-east-1"]
+        J["Amazon S3 - Raw"]
+        K["AWS Glue - ETL"]
+        L["Amazon S3 - Silver"]
+        M["Quarentena"]
+        N["Amazon S3 - Gold"]
+        O["Glue Crawler"]
+        P["Glue Data Catalog"]
+        Q["Amazon Athena"]
+        R["Terraform"]
+
+        J --> K
+        K --> L
+        K --> M
+        L --> N
+        N --> O
+        O --> P
+        P --> Q
+        N --> Q
+        R -.-> J
+        R -.-> K
+        R -.-> O
+    end
+
+    A --> B
+    A --> J
+
+    style LOCAL fill:#e8f1ff,stroke:#2563eb,color:#111
+    style AWS fill:#fff3df,stroke:#f59e0b,color:#111
+    style A fill:#e5e7eb,stroke:#64748b,color:#111
