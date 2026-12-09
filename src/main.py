@@ -2,6 +2,8 @@ import argparse
 import sys
 from pathlib import Path
 
+from estagios import wordcount
+
 
 ESTAGIOS = [
     "wordcount",
@@ -39,6 +41,10 @@ def main() -> int:
     if args.estagio == "api" and args.output is not None:
         parser.error("O estagio api nao aceita --output.")
 
+    if args.estagio == "wordcount":
+        wordcount.executar(args.input, args.output)
+        return 0    
+
     print(f"Estagio ainda nao implementado: {args.estagio}",
           file=sys.stderr)
 
@@ -47,3 +53,5 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+    from estagios import wordcount
