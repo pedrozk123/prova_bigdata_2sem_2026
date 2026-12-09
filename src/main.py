@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from estagios import wordcount, stream
+from estagios import wordcount, stream, nosql
 
 
 ESTAGIOS = [
@@ -47,6 +47,10 @@ def main() -> int:
 
     if args.estagio == "stream":
         stream.executar(args.input, args.output)
+        return 0
+
+    if args.estagio == "nosql":
+        nosql.executar(args.input, args.output)
         return 0
 
     print(
