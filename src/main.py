@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from estagios import wordcount
+from estagios import wordcount, stream
 
 
 ESTAGIOS = [
@@ -43,15 +43,19 @@ def main() -> int:
 
     if args.estagio == "wordcount":
         wordcount.executar(args.input, args.output)
-        return 0    
+        return 0
 
-    print(f"Estagio ainda nao implementado: {args.estagio}",
-          file=sys.stderr)
+    if args.estagio == "stream":
+        stream.executar(args.input, args.output)
+        return 0
+
+    print(
+        f"Estagio ainda nao implementado: {args.estagio}",
+        file=sys.stderr,
+    )
 
     return 1
 
 
 if __name__ == "__main__":
     sys.exit(main())
-
-    from estagios import wordcount
