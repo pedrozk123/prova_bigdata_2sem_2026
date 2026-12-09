@@ -30,3 +30,11 @@ credentials
 *.key
 
 .DS_Store
+# Resultados gerados localmente
+resultados/
+
+# Protecao adicional
+.hypothesis/
+*.tfvars.json
+crash.log
+crash.*.log
