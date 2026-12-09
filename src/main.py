@@ -1,8 +1,7 @@
 import argparse
 import sys
+from importlib import import_module
 from pathlib import Path
-
-from estagios import wordcount, stream, nosql, rdd, sql
 
 
 ESTAGIOS = [
@@ -41,32 +40,26 @@ def main() -> int:
     if args.estagio == "api" and args.output is not None:
         parser.error("O estagio api nao aceita --output.")
 
-    if args.estagio == "wordcount":
-        wordcount.executar(args.input, args.output)
-        return 0
+    nome_modulo = f"estagios.{args.estagio}"
 
-    if args.estagio == "stream":
-        stream.executar(args.input, args.output)
-        return 0
+    try:
+        modulo = import_module(nome_modulo)
+    except ModuleNotFoundError as erro:
+        if erro.name != nome_modulo:
+            raise
 
-    if args.estagio == "nosql":
-        nosql.executar(args.input, args.output)
-        return 0
+        print(
+            f"Estagio ainda nao implementado: {args.estagio}",
+            file=sys.stderr,
+        )
+        return 1
 
-    if args.estagio == "rdd":
-        rdd.executar(args.input, args.output)
-        return 0
+    if args.estagio == "api":
+        modulo.executar(args.input, args.port)
+    else:
+        modulo.executar(args.input, args.output)
 
-    if args.estagio == "sql":
-        sql.executar(args.input, args.output)
-        return 0
-
-    print(
-        f"Estagio ainda nao implementado: {args.estagio}",
-        file=sys.stderr,
-    )
-
-    return 1
+    return 0
 
 
 if __name__ == "__main__":
