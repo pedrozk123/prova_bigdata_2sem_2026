@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from estagios import wordcount, stream, nosql, rdd
+from estagios import wordcount, stream, nosql, rdd, sql
 
 
 ESTAGIOS = [
@@ -55,6 +55,10 @@ def main() -> int:
 
     if args.estagio == "rdd":
         rdd.executar(args.input, args.output)
+        return 0
+
+    if args.estagio == "sql":
+        sql.executar(args.input, args.output)
         return 0
 
     print(
