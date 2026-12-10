@@ -82,3 +82,41 @@ Prazo reduzido	                    Priorizar os requisitos de maior pontuação.
 
 
 ## 8. Revisão do planejamento
+
+
+Após a implementação e validação do projeto, foram identificadas as seguintes decisões e adaptações em relação ao planejamento inicial:
+
+| Componente | Decisão final | Justificativa |
+|---|---|---|
+| Ambiente local | Docker com Python 3.10 e Java 17 | Garantir compatibilidade e reprodução do ambiente exigido. |
+| Streaming | Processamento incremental com Python | Consumir eventos sem carregar todo o arquivo na memória. |
+| NoSQL | Modelo documental JSON em memória | Evitar dependências de serviços externos. |
+| Provisionamento S3 | Terraform com AWS CLI | Adotar uma alternativa compatível com as restrições do Learner Lab. |
+| Qualidade dos dados | Camada adicional de quarentena | Isolar registros inválidos e preservar os indicadores financeiros. |
+| Processamento AWS | Dois workers G.1X | Equilibrar capacidade de processamento e consumo de créditos. |
+| API | ThreadingHTTPServer | Permitir consultas concorrentes e execução offline. |
+
+### Resultados alcançados
+
+- Implementação e execução dos 11 estágios do pipeline.
+- Validação do ambiente Docker sem acesso à internet.
+- Aprovação dos 11 testes automatizados.
+- Processamento de 5 milhões de eventos no AWS Glue.
+- Validação das camadas raw, silver, gold e quarentena.
+- Consulta dos indicadores financeiros pelo Amazon Athena.
+- Produção dos gráficos e da documentação técnica.
+- Destruição dos quatro recursos gerenciados pelo Terraform.
+
+### Limitações identificadas
+
+O processamento de ML e NLP foi avaliado na amostra local. O ETL financeiro foi validado com o dataset completo na AWS.
+
+A arquitetura implementada manteve a separação entre processamento local e processamento em nuvem, conforme a proposta inicial.
+
+A infraestrutura foi encerrada após a validação e coleta das evidências, evitando consumo desnecessário de créditos.
+
+### Considerações finais
+
+O desenvolvimento foi realizado incrementalmente, com commits ao longo das etapas de implementação, testes, implantação e documentação.
+
+As adaptações realizadas buscaram manter a compatibilidade com os requisitos da avaliação, respeitando as limitações técnicas do ambiente acadêmico.
